@@ -1784,10 +1784,11 @@ theorem headBoundary_nonneg (G : GridSpec p 𝕜) (r : Fin G.r_star) :
   unfold headBoundary
   cases G.rowKind r with
   | copy s hs =>
-      have := G.hγ r
-      have := pow_pos (lt_trans zero_lt_one G.hρ) G.b.d
-      have := norm_nonneg (G.b.xi ⟨G.b.d - 1, Nat.sub_lt G.b.hd zero_lt_one⟩)
-      exact div_nonneg (by positivity) hs.le
+      exact div_nonneg
+        (mul_nonneg
+          (mul_nonneg (show 0 ≤ G.b.lastXiNorm from norm_nonneg _) (G.hγ r).le)
+          (pow_pos (lt_trans zero_lt_one G.hρ) G.b.d).le)
+        hs.le
   | recomp _ _ _ _ _ Γ hΓ =>
       exact div_nonneg (norm_nonneg _) hΓ.le
 
