@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "InvariantSubset-LP"
+  description: >-
+    Lean 4 formalization proving that for every 1 < p < ∞, every scalar field 𝕜 ∈ {ℝ, ℂ}
+    (via [RCLike 𝕜]), and every ε > 0, the reflexive Banach space L^p(ℕ × [0, 1), μΩ; 𝕜)
+    admits a bounded linear operator T with ‖T‖ < 1 + ε such that every non-zero vector is
+    hypercyclic for both T and its Banach-space transpose dualOp T, and consequently the only
+    closed non-empty invariant subsets of T and dualOp T are {0} and Set.univ
+    (Statement.MainLp, Statement.ComplexLp, Statement.RealLp). Also includes non-vacuity and
+    falsifiability checks (LpSpace_not_finiteDimensional,
+    id_has_nontrivial_closed_invariant_subset). Scope notes: isometric identifications with
+    ℓ²(ℕ, 𝕜) (at p = 2) and L^p([0, 1], 𝕜) are outside the scope of this formalization.
+  authors:
+    - "Daidipya Mathur"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Daidipya Mathur"
+
+classification:
+  arxiv:
+    - "math.FA"
+  msc2020:
+    - "47A15"
+
+sources:
+  - title: "A Hilbert space counterexample to the invariant subset problem"
+    authors:
+      - "Catalin Badea"
+      - "Francisco Calderaro"
+      - "Waleed Noor"
+      - "Lua Viana Reis"
+    arxiv: "2612.17942"
+    relationship: "adapts"
+    note: >-
+      Extends the Hilbert-space construction to reflexive L^p(ℕ × [0, 1), μΩ; 𝕜) spaces
+      for all 1 < p < ∞ and [RCLike 𝕜] (ℝ and ℂ), using Banach-space duality and reflexivity
+      in place of Hilbert adjoints and a simplified conversion step avoiding Hardy/Toeplitz theory.
+  - title: "Quasinilpotent Counterexamples to the Invariant Subspace Problem on Reflexive L^p Spaces"
+    authors:
+      - "Daidipya Mathur"
+      - "Devansh Gupta"
+    arxiv: "2612.12033"
+    relationship: "background"
+    note: >-
+      Source of the dyadic L^p cell-embedding and L^q duality framework adapted here
+      (Apache-2.0; see NOTICE).
+
+related_formalizations:
+  - id: "https://github.com/DaidipyaMathur/ISP-LP"
+    relationship: "adapts"
+    note: >-
+      Companion Lean 4 formalization registered as PALOMAR-2026-12-22-000064 (v1), proving the
+      Invariant Subspace Problem counterexample on complex L^p(ℕ × [0, 1), ℂ). This repository
+      adapts its dyadic L^p cell embedding and Riesz/duality machinery to generic [RCLike 𝕜]
+      and combines it with a mod-3 separation/conversion tower for the Invariant Subset Problem.
+
+automation:
+  methods:
+    - method: "agent"
+      notes: >-
+        Formalized with AI-agent assistance and human oversight, adapting the L^p cell-embedding
+        framework from ISP-LP (Apache-2.0; see NOTICE).
+
+review:
+  status: "self-assessed"
+  note: >-
+    Statements and axioms checked mechanically via Lean 4 and Audit.lean;
+    human-checked against Statement.lean and README.md.

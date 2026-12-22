@@ -1,0 +1,23 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: Solution
+      - name: Axiom audit
+        run: |
+          lake env lean Audit.lean | tee audit.out
+          if grep -vE "^'.*' depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$" audit.out; then
+            echo "Unexpected axiom detected!"
+            exit 1
+          fi

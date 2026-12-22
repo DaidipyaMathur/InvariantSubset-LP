@@ -1,0 +1,13 @@
+Invariant Subset Problem for L^p(N x [0, 1), k) (1 < p < infinity, k in {R, C})
+Copyright 2026 Daidipya Mathur
+
+This project adapts and builds upon:
+- ISP-LP (https://github.com/DaidipyaMathur/ISP-LP, PALOMAR-2026-12-22-000064),
+  Copyright 2026 Daidipya Mathur and Devansh Gupta, Apache-2.0.
+- The Hilbert-space formalization originally developed by Anthropic, PBC
+  (Copyright 2026 Anthropic, PBC), licensed under the Apache License, Version 2.0.
+
+Key modifications include the generic RCLike scalar and 1 < p < infinity Lp grid
+and row-embedding construction, two-ended separation and simplified conversion
+steps, the mod-3 tower construction with dual-space hypercyclicity via Banach-space
+reflexivity, and standalone verification/audit files.

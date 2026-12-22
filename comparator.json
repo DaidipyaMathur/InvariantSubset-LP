@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Solution.main_Lp",
+    "Solution.complex_Lp",
+    "Solution.real_Lp",
+    "Solution.LpSpace_not_finiteDimensional",
+    "Solution.id_has_nontrivial_closed_invariant_subset"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
