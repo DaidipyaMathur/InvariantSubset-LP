@@ -1393,11 +1393,12 @@ private theorem sep_long_power (b : Block (ENNReal.ofReal p) 𝕜)
               rw [hch, G.chainVec_copy_head rp hrp_copy hi_ge,
                 smul_smul, ← RCLike.ofReal_mul]
               have hγ1 : G.γ r = u ^ 2 := hγ_lt r (by omega)
-              rw [hγ1, norm_smul, (G.Jrow rp).norm_map, RCLike.norm_ofReal,
-                abs_of_pos (by positivity)]
+              rw [hγ1, show G.ρ = ρ from rfl, norm_smul, (G.Jrow rp).norm_map, RCLike.norm_ofReal,
+                abs_of_pos (mul_pos (inv_pos.mpr (mul_pos (pow_pos hu_pos 2)
+                  (pow_pos (lt_trans zero_lt_one hρ) i.val))) (pow_pos hu_pos 3))]
               have heq : (u ^ 2 * ρ ^ i.val)⁻¹ * u ^ 3 = u * (ρ ^ i.val)⁻¹ := by
                 field_simp [hu_pos.ne', (pow_pos (lt_trans zero_lt_one hρ) i.val).ne']
-              rw [show G.ρ = ρ from rfl, heq]
+              rw [heq]
               have hρ_inv : (ρ ^ i.val)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ hρ.le)
               have he_le : ‖(b.t ^ i.val) b.e‖ ≤ b.kappa' :=
                 Finset.single_le_sum (f := fun k : Fin d => ‖(b.t ^ k.val) b.e‖)
