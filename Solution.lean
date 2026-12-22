@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Daidipya Mathur. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+SPDX-License-Identifier: Apache-2.0
+-/
 module
 
 public import Statement
@@ -14,6 +19,10 @@ open MeasureTheory Set
 namespace Solution
 
 open Statement
+
+-- Avoid picking InvariantSubset.fact_one_le_ofReal (from LpGrid) over Statement.fact_one_le_ofReal
+-- in theorem signatures checked by Comparator against Challenge.lean.
+attribute [-instance] InvariantSubset.fact_one_le_ofReal
 
 theorem main_Lp (𝕜 : Type) [RCLike 𝕜] (p : ℝ) [Fact (1 < p)] (ε : ℝ) :
     MainLp 𝕜 p ε :=
