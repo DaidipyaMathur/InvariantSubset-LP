@@ -2766,9 +2766,6 @@ theorem exists_separation_step (b : Block (ENNReal.ofReal p) 𝕜)
               simp [r', i', hr1, hr2, h1, h2, d])
         (fun β u => by
           dsimp [V_dual, sepVDual, Pm, Pp, GridSpec.Prow, rm, rp, d]
-          simp only [LinearIsometry.coe_mk, ContinuousLinearMap.add_apply,
-            ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
-            LinearMap.mkContinuous_apply, smul_eq_mul]
           rfl)},
     rfl, rfl, rfl, rfl, rfl,
     by change minDim ≤ 2 * d * P; nlinarith,
